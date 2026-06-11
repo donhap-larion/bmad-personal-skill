@@ -4,6 +4,7 @@ import sys
 from typing import Callable
 
 from .commands.agent_config_cmd import cmd_agent_config
+from .commands.extract_requirements_cmd import cmd_extract_requirements
 from .commands.basic import (
     cmd_commit_story,
     cmd_derive_project_slug,
@@ -56,6 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         "monitor-session": cmd_monitor_session,
         "orchestrator-helper": cmd_orchestrator_helper,
         "agent-config": cmd_agent_config,
+        "extract-requirements": cmd_extract_requirements,
     }
     handler = commands.get(command)
     if not handler:
@@ -92,6 +94,7 @@ def _usage(stream: object) -> None:
         "monitor-session",
         "orchestrator-helper",
         "agent-config",
+        "extract-requirements",
     ):
         print(f"  {name}", file=stream)
 
